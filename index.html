@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Industrial Attachment Presentation — Electrical &amp; Industrial Automation</title>
+  <meta name="description" content="Polytechnic Institute 3-Month Industrial Attachment Group Presentation on Electrical & Industrial Automation." />
+
+  <!-- Typography Pairing: Outfit + Plus Jakarta Sans + JetBrains Mono (with offline system fallbacks) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Outfit:wght@500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="bento-app" id="bento-app">
+    <!-- TOP BRASS PROGRESS EDGE -->
+    <div class="top-progress-rail" aria-hidden="true">
+      <div class="top-progress-fill" id="top-progress-fill"></div>
+    </div>
+
+    <!-- FLOATING TOP CHAPTER RIBBON HEADER -->
+    <header class="bento-topbar" role="banner">
+      <button type="button" class="brand-chip" id="btn-home" title="Jump to Cover Slide (Home)">
+        <span class="brand-logo-wrap" id="masthead-logo"></span>
+        <span class="brand-copy">
+          <span class="brand-inst" id="masthead-institute">Polytechnic Institute</span>
+          <span class="brand-dept" id="masthead-dept">Department of Electrical Technology</span>
+        </span>
+      </button>
+
+      <!-- CLICKABLE CHAPTER RIBBON PILLS -->
+      <nav class="chapter-ribbon" id="chapter-ribbon" aria-label="Presentation Chapters">
+        <!-- Populated dynamically from active deck -->
+      </nav>
+
+      <div class="topbar-meta">
+        <span class="folio-badge" id="masthead-folio">01 / 22</span>
+      </div>
+    </header>
+
+    <!-- FULL-BLEED BENTO KEYNOTE STAGE -->
+    <main class="bento-stage" id="deck-stage" tabindex="0" aria-label="Presentation Slide Stage">
+      <!-- Active Bento slide rendered dynamically with Soft Depth Scale-Zoom transition -->
+    </main>
+
+    <!-- SUBTLE BOTTOM-LEFT LIVE CHAPTER INDICATOR -->
+    <div class="status-whisper" aria-live="polite">
+      <span class="whisper-dot" aria-hidden="true"></span>
+      <span class="whisper-text" id="footer-chapter-title">Cover &amp; Team Directory</span>
+    </div>
+
+    <!-- FLOATING BOTTOM-RIGHT COMPACT COMMAND CLUSTER -->
+    <aside class="command-cluster" role="navigation" aria-label="Presentation Controls">
+      <button type="button" class="cmd-btn" id="btn-prev" aria-label="Previous Slide" title="Previous Slide (← / ↑)">
+        <svg width="17" height="17" viewBox="0 0 18 18" fill="none" aria-hidden="true">
+          <path d="M11.5 4L6.5 9l5 5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </button>
+
+      <button type="button" class="cmd-counter" id="btn-counter-overview" title="Open Slide Overview Grid (G)">
+        <span id="counter-current">01</span>
+        <span class="cmd-sep">/</span>
+        <span id="counter-total">22</span>
+      </button>
+
+      <button type="button" class="cmd-btn cmd-btn-brass" id="btn-next" aria-label="Next Slide" title="Next Slide (→ / Space)">
+        <svg width="17" height="17" viewBox="0 0 18 18" fill="none" aria-hidden="true">
+          <path d="M6.5 4l5 5-5 5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </button>
+
+      <span class="cmd-divider" aria-hidden="true"></span>
+
+      <button type="button" class="cmd-btn" id="btn-overview" aria-label="Open Overview Grid" title="Slide Overview Grid (G)">
+        <svg width="17" height="17" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+          <rect x="2.5" y="2.5" width="6" height="6" rx="1.4" stroke="currentColor" stroke-width="1.7"/>
+          <rect x="11.5" y="2.5" width="6" height="6" rx="1.4" stroke="currentColor" stroke-width="1.7"/>
+          <rect x="2.5" y="11.5" width="6" height="6" rx="1.4" stroke="currentColor" stroke-width="1.7"/>
+          <rect x="11.5" y="11.5" width="6" height="6" rx="1.4" stroke="currentColor" stroke-width="1.7"/>
+        </svg>
+      </button>
+
+      <button type="button" class="cmd-btn" id="btn-fullscreen" aria-label="Toggle Fullscreen" title="Toggle Fullscreen (F)">
+        <svg class="icon-fs-enter" width="17" height="17" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+          <path d="M3 7.5V3h4.5M12.5 3H17v4.5M17 12.5V17h-4.5M7.5 17H3v-4.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <svg class="icon-fs-exit" width="17" height="17" viewBox="0 0 20 20" fill="none" aria-hidden="true" hidden>
+          <path d="M7.5 3v4.5H3M17 7.5h-4.5V3M12.5 17v-4.5H17M3 12.5h4.5V17" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </button>
+    </aside>
+  </div>
+
+  <!-- INSTANT OVERVIEW MODAL -->
+  <div class="overview-modal" id="overview-modal" role="dialog" aria-modal="true" aria-labelledby="overview-title" hidden>
+    <div class="overview-backdrop" id="overview-backdrop"></div>
+    <div class="overview-panel">
+      <div class="overview-header">
+        <div>
+          <span class="overview-eyebrow">BENTO KEYNOTE NAVIGATOR · PRESS G OR ESC</span>
+          <h2 class="overview-title" id="overview-title">Slide Overview &amp; Quick Jump</h2>
+        </div>
+        <div class="overview-actions">
+          <button type="button" class="overview-close-btn" id="btn-close-overview" aria-label="Close Overview">
+            <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+              <path d="M5 5l10 10M15 5L5 15" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+      <div class="overview-body" id="overview-grid"></div>
+    </div>
+  </div>
+
+  <!-- Classic script tags guarantee 100% zero-CORS offline USB execution -->
+  <script defer src="js/diagrams-svg.js"></script>
+  <script defer src="js/slides-data.js"></script>
+  <script defer src="js/deck-engine.js"></script>
+</body>
+</html>

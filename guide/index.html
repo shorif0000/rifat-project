@@ -1,0 +1,635 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>বাংলা প্রেজেন্টার স্পিকিং গাইড — Industrial Automation</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #0B1A16;
+      --topbar: #112520;
+      --card: #EEF7F2;
+      --card-done: #DCECE4;
+      --ink: #0D201A;
+      --muted: #3A5A4E;
+      --accent: #CA8A04;
+      --accent-bright: #EAB308;
+      --accent-soft: rgba(234, 179, 8, 0.16);
+      --emerald: #059669;
+      --emerald-soft: rgba(16, 185, 129, 0.14);
+      --border: #C3DFD0;
+      --border-dark: rgba(167, 243, 208, 0.18);
+      --script-size: 17px;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: 'Hind Siliguri', 'Noto Sans Bengali', 'Kalpurush', system-ui, -apple-system, sans-serif;
+      line-height: 1.75;
+      padding-bottom: 48px;
+    }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: var(--topbar);
+      border-bottom: 1.5px solid var(--border-dark);
+      padding: 12px 16px 11px;
+      box-shadow: 0 10px 26px -12px rgba(0, 0, 0, 0.55);
+    }
+
+    .topbar-row {
+      max-width: 820px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .brand-title {
+      font-size: 18px;
+      font-weight: 700;
+      margin: 0;
+      line-height: 1.25;
+      color: #F2FAF6;
+    }
+
+    .brand-sub {
+      font-size: 12.5px;
+      color: #9BC0B2;
+      margin: 0;
+    }
+
+    .controls-cluster {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .ctrl-btn {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 13px;
+      font-weight: 700;
+      padding: 6px 11px;
+      border-radius: 9px;
+      border: 1px solid var(--border-dark);
+      background: #07120F;
+      color: #F2FAF6;
+      cursor: pointer;
+    }
+
+    .ctrl-btn:active {
+      transform: scale(0.96);
+    }
+
+    .ctrl-btn.reset-btn {
+      font-family: inherit;
+      font-size: 12.5px;
+      color: #07120F;
+      border-color: var(--accent-bright);
+      background: var(--accent-bright);
+    }
+
+    .progress-wrap {
+      max-width: 820px;
+      margin: 10px auto 0;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .progress-track {
+      flex: 1;
+      height: 7px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.12);
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #10B981, #EAB308);
+      transition: width 0.25s ease;
+    }
+
+    .progress-text {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12px;
+      font-weight: 700;
+      color: #FACC15;
+      white-space: nowrap;
+    }
+
+    .filter-strip {
+      max-width: 820px;
+      margin: 10px auto 0;
+      display: flex;
+      gap: 7px;
+      overflow-x: auto;
+      padding-bottom: 2px;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    .filter-tab {
+      flex-shrink: 0;
+      border: 1px solid var(--border-dark);
+      background: #07120F;
+      color: #B4D3C6;
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 600;
+      padding: 6px 13px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+
+    .filter-tab.active {
+      background: var(--accent-bright);
+      border-color: var(--accent-bright);
+      color: #07120F;
+      font-weight: 700;
+    }
+
+    .container {
+      max-width: 820px;
+      margin: 16px auto 0;
+      padding: 0 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .script-card {
+      background: var(--card);
+      border: 1.5px solid var(--border);
+      border-left: 5px solid var(--accent-bright);
+      border-radius: 16px;
+      padding: 16px 18px;
+      box-shadow: 0 10px 24px -14px rgba(0, 0, 0, 0.5);
+      transition: opacity 0.2s ease, border-color 0.2s ease;
+    }
+
+    .script-card.done {
+      opacity: 0.62;
+      border-left-color: var(--emerald);
+      background: var(--card-done);
+    }
+
+    .card-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 10px;
+      padding-bottom: 9px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .badge-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 4px;
+    }
+
+    .slide-tag {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 6px;
+      background: #0B1A16;
+      color: #FACC15;
+    }
+
+    .member-tag {
+      font-size: 12px;
+      font-weight: 700;
+      padding: 2px 9px;
+      border-radius: 6px;
+      background: var(--emerald-soft);
+      color: #065F46;
+    }
+
+    .slide-en-title {
+      margin: 0;
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--ink);
+      line-height: 1.35;
+    }
+
+    .done-check {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+      padding: 5px 10px;
+      border-radius: 9px;
+      border: 1.5px solid var(--border);
+      background: #FFFFFF;
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--ink);
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .done-check input {
+      width: 17px;
+      height: 17px;
+      accent-color: var(--emerald);
+      cursor: pointer;
+    }
+
+    .script-body {
+      font-size: var(--script-size);
+      line-height: 1.82;
+      color: var(--ink);
+      margin: 0 0 11px;
+    }
+
+    .tip-pill {
+      background: #FFFFFF;
+      border: 1px solid #B7DEC9;
+      border-left: 4px solid var(--emerald);
+      border-radius: 10px;
+      padding: 8px 12px;
+      font-size: 14px;
+      color: #134E3A;
+      line-height: 1.55;
+    }
+
+    .tip-pill strong {
+      color: #064E3B;
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-row">
+      <div>
+        <h1 class="brand-title">বাংলা স্পিকিং গাইড (Hidden Mobile Notes)</h1>
+        <p class="brand-sub">৩ মাসের ইন্ডাস্ট্রিয়াল অ্যাটাচমেন্ট — Electrical &amp; Industrial Automation</p>
+      </div>
+      <div class="controls-cluster">
+        <button type="button" class="ctrl-btn" id="btn-font-down" title="ফন্ট ছোট করুন">A-</button>
+        <button type="button" class="ctrl-btn" id="btn-font-up" title="ফন্ট বড় করুন">A+</button>
+        <button type="button" class="ctrl-btn reset-btn" id="btn-reset">রিসেট</button>
+      </div>
+    </div>
+
+    <div class="progress-wrap">
+      <div class="progress-track"><div class="progress-fill" id="progress-fill"></div></div>
+      <span class="progress-text" id="progress-text">0 / 22 DONE</span>
+    </div>
+
+    <nav class="filter-strip" id="filter-strip" aria-label="Section Filter">
+      <button type="button" class="filter-tab active" data-filter="all">সবগুলো (২২)</button>
+      <button type="button" class="filter-tab" data-filter="cover">কভার</button>
+      <button type="button" class="filter-tab" data-filter="s1">০১ ওয়্যারিং</button>
+      <button type="button" class="filter-tab" data-filter="s2">০২ মোটর</button>
+      <button type="button" class="filter-tab" data-filter="s3">০৩ রিলে ও ATS</button>
+      <button type="button" class="filter-tab" data-filter="s4">০৪ টাইমার ও VFD</button>
+      <button type="button" class="filter-tab" data-filter="s5">০৫ PLC ও HMI</button>
+      <button type="button" class="filter-tab" data-filter="project">ফিউচার প্রজেক্ট</button>
+    </nav>
+  </header>
+
+  <main class="container" id="scripts-list"></main>
+
+  <script>
+    (function () {
+      var SCRIPTS = [
+        /* SLIDE 01: COVER */
+        {
+          id: 'slide01',
+          group: 'cover',
+          badge: 'SLIDE 01 / 22 · COVER',
+          speaker: 'কভার স্লাইড',
+          title: 'Electrical & Industrial Automation — My 3-Month Attachment',
+          text: 'আসসালামু আলাইকুম। সম্মানিত শিক্ষকবৃন্দ এবং উপস্থিত সকলকে আমার ৩ মাসের ইন্ডাস্ট্রিয়াল অ্যাটাচমেন্ট প্রেজেন্টেশনে স্বাগতম। আজ আমি কোনো কঠিন অংক বা ফর্মুলা ছাড়াই সহজ ভাষায় উপস্থাপন করব—আমি এই ৩ মাসে কী কী প্রজেক্ট হাতে-কলমে শিখেছি, আগে এই কাজগুলো কীভাবে চলত আর আধুনিক অটোমেশনে এখন কীভাবে কাজ করে। চলুন শুরু করা যাক।',
+          tip: 'স্বাভাবিকভাবে হাসিমুখে শুরু করুন এবং Start Presentation বাটনে ক্লিক করুন।'
+        },
+
+        /* SECTION 1 (SLIDES 02–05) */
+        {
+          id: 'slide02',
+          group: 's1',
+          badge: 'SLIDE 02 / 22',
+          speaker: 'সেকশন ০১ · ওয়্যারিং',
+          title: 'Workshop Safety: Checking Zero Power Before Touching Wires',
+          text: 'আগে অনেকেই শুধু সুইচ অফ করেই কাজে হাত দিতেন, কিন্তু ভুল করে কেউ সুইচ অন করে দিলে বড় দুর্ঘটনা ঘটত। অ্যাটাচমেন্টে আমি প্রথম শিখেছি নিরাপদে কাজ করার নিয়ম। প্রথমে মেইন ব্রেকার অফ করে ব্যক্তিগত তালা বা LOTO লাগাতে হয়, তারপর মাল্টিমিটার দিয়ে নিশ্চিত হতে হয় যে তারে কোনো কারেন্ট নেই, এবং শেষে ইনসুলেটেড গ্লাভস ও সেফটি শু পরে কাজ শুরু করতে হয়।',
+          tip: 'ডায়াগ্রামের ৪টি ধাপ (Isolate → Lock → Check 0V → Safe Work) দেখিয়ে বলুন।'
+        },
+        {
+          id: 'slide03',
+          group: 's1',
+          badge: 'SLIDE 03 / 22',
+          speaker: 'সেকশন ০১ · ওয়্যারিং',
+          title: 'Home 230V Parallel Wiring, Wire Colors & Right Cable Size',
+          text: 'আগের বাসাবাড়িতে একই রঙের তার দিয়ে সব ওয়্যারিং করা হতো, ফলে কোনটা লাইভ আর কোনটা নিউট্রাল তা বোঝা কঠিন ও ঝুঁকিপূর্ণ ছিল। এখন কালার কোড মেনে ফেজ বাদামি বা লাল, নিউট্রাল নীল বা কালো এবং আর্থিং সবুজ-হলুদ তারে করা হয়। আর লাইট, ফ্যান ও সকেট প্যারালালে লাগানো হয়—যাতে একটি লাইট নষ্ট হলেও বাকি সবকিছু স্বাভাবিকভাবে চলে, আর ভারী এসি-তে মোটা তার দেওয়ায় তার গরম হয় না।',
+          tip: 'ডায়াগ্রামের ৩টি আলাদা প্যারালাল লাইন দেখিয়ে বলুন।'
+        },
+        {
+          id: 'slide04',
+          group: 's1',
+          badge: 'SLIDE 04 / 22',
+          speaker: 'সেকশন ০১ · ওয়্যারিং',
+          title: 'MCB vs RCCB: Stopping Fires AND Saving Human Lives',
+          text: 'আগে বাসায় চিনামাটির ফিউজ থাকত—কারেন্ট শর্ট হলে তার পুড়ে যেত, অন্ধকারে আবার মোটা তার প্যাঁচিয়ে লাগাতে হতো, আর শক লাগলে কোনো সুরক্ষা ছিল না। এখন আমরা দুটি ব্রেকার একসাথে ব্যবহার করি: MCB তার ও যন্ত্রপাতিকে আগুন বা শর্ট-সার্কিট থেকে বাঁচায়, আর RCCB মানুষের জীবন বাঁচায়। কোনো যন্ত্রে সামান্য লিকেজ আর্থিংয়ে গেলেই ডায়াগ্রামের সেন্সিং রিং মুহূর্তেই পাওয়ার কেটে দেয়।',
+          tip: 'আগের ফিউজ বনাম এখনকার MCB + RCCB—এই তুলনাটা খুব স্পষ্ট করে বলুন।'
+        },
+        {
+          id: 'slide05',
+          group: 's1',
+          badge: 'SLIDE 05 / 22',
+          speaker: 'সেকশন ০১ · ওয়্যারিং',
+          title: 'Two-Way Staircase Switching (Control One Light From Two Floors)',
+          text: 'সাধারণ এক সুইচে সিঁড়ির লাইট নিচে জ্বালিয়ে উপরে উঠলে আবার নিচে নেমে বন্ধ করতে হতো। টু-ওয়ে সুইচিংয়ে আমরা নিচতলা ও দোতলায় দুটি সুইচ দুটি ট্রাভেলার তার দিয়ে জোড়া দিই। ডায়াগ্রামে দেখুন—দুটি সুইচ এক লাইনে থাকলে লাইট জ্বলে, আর উপরে বা নিচে যেকোনো জায়গা থেকে সুইচ চাপলেই লাইট অন বা অফ হয়ে যায়।',
+          tip: 'অ্যানিমেশনে লাইট কীভাবে দুই সুইচ থেকে ON ও OFF হচ্ছে দেখিয়ে দিন।'
+        },
+
+        /* SECTION 2 (SLIDES 06–09) */
+        {
+          id: 'slide06',
+          group: 's2',
+          badge: 'SLIDE 06 / 22',
+          speaker: 'সেকশন ০২ · ৩-ফেজ মোটর',
+          title: 'Inside a 3-Phase Motor Box, Magnetic Contactor & OLR',
+          text: 'আগে কারখানায় ভারী ৩-ফেজ মোটর চালাতে হাত দিয়ে বড় মেইন সুইচ টানতে হতো, এতে বিশাল স্পার্ক হতো আর মোটর আটকে গেলে কয়েল পুড়ে যেত। আমি শিখেছি কীভাবে মোটরের ৬টি টার্মিনাল স্টার বা ডেল্টায় সাজাতে হয় এবং ম্যাগনেটিক কনট্যাক্টর ব্যবহার করে দূর থেকে নিরাপদে মোটর চালাতে হয়। সাথে ওভারলোড রিলে থাকায় মোটর গরম হলেই অটোমেটিক বন্ধ হয়ে যায়।',
+          tip: 'স্টার লিংক (নরম শুরু) আর ডেল্টা লিংক (পূর্ণ শক্তি) দেখিয়ে দিন।'
+        },
+        {
+          id: 'slide07',
+          group: 's2',
+          badge: 'SLIDE 07 / 22',
+          speaker: 'সেকশন ০২ · ৩-ফেজ মোটর',
+          title: 'Direct-On-Line (DOL) Motor Starter & Self-Holding Seal',
+          text: 'আগে সাধারণ অন-অফ সুইচে মোটর চলার সময় কারেন্ট চলে গেলে এবং পরে আবার কারেন্ট এলে মেশিন হঠাৎ নিজেই ঘুরে বড় দুর্ঘটনা ঘটাত। আমার তৈরি DOL স্টার্টারে সবুজ START বাটন একবার চাপলে কনট্যাক্টর ল্যাচ হয়ে মোটর চালাতে থাকে। কিন্তু কারেন্ট চলে গেলে বা লাল STOP চাপলে ল্যাচ খুলে যায়—কারেন্ট ফিরলেও কেউ START না চাপা পর্যন্ত মোটর আর চালু হয় না।',
+          tip: 'ব্ল্যাকআউট হলে নিজে চালু না হওয়ার নিরাপত্তা দিকটা তুলে ধরুন।'
+        },
+        {
+          id: 'slide08',
+          group: 's2',
+          badge: 'SLIDE 08 / 22',
+          speaker: 'সেকশন ০২ · ৩-ফেজ মোটর',
+          title: 'Forward / Reverse Motor Starter with Safety Interlock',
+          text: 'ক্রেন, লিফট বা কারখানার শাটার দুই দিকে ঘোরানোর জন্য ফরওয়ার্ড-রিভার্স স্টার্টার লাগে। দুইটি ফেজ অদলবদল করলেই মোটর উল্টো ঘোরে। আগে ভুল করে দুই দিক একসাথে চাপলে শর্ট-সার্কিট হয়ে মেশিন পুড়ে যেত। আমি শিখেছি ক্রস-ইন্টারলকিং—যাতে ফরওয়ার্ড চলা অবস্থায় রিভার্স বাটন চাপলেও কোনো কাজ না করে, আগে STOP চাপতে হয়।',
+          tip: 'ডায়াগ্রামের লাল INTERLOCK লকটা দেখিয়ে দিন।'
+        },
+        {
+          id: 'slide09',
+          group: 's2',
+          badge: 'SLIDE 09 / 22',
+          speaker: 'সেকশন ০২ · ৩-ফেজ মোটর',
+          title: 'Automatic Star-Delta Starter: Gentle Start to Full Power',
+          text: 'বড় ভারী মোটর সরাসরি চালু করলে পুরো কারখানার লাইট ডিম হয়ে যেত আর ব্রেকার ট্রিপ করত। আর আগে হাতের লিভার টেনে স্টার থেকে ডেল্টা করতে গিয়ে অনেক সময় ভুল হতো। অটোমেটিক স্টার-ডেল্টা স্টার্টারে শুরুতে স্টার মোডে মোটর খুব নরমভাবে গতি তোলে—ঠিক গাড়ির ১ম গিয়ারের মতো—তারপর ৫-৭ সেকেন্ড পর টাইমার নিজেই ডেল্টায় শিফট করে পূর্ণ শক্তি দেয়।',
+          tip: 'গাড়ির ১ম গিয়ার থেকে টপ গিয়ারে যাওয়ার উদাহরণটা দিলে সবাই সহজে বুঝবে।'
+        },
+
+        /* SECTION 3 (SLIDES 10–13) */
+        {
+          id: 'slide10',
+          group: 's3',
+          badge: 'SLIDE 10 / 22',
+          speaker: 'সেকশন ০৩ · রিলে ও ATS',
+          title: 'Control Relays & Self-Holding Memory Circuits',
+          text: 'ছোট সেন্সর বা নরম সুইচ দিয়ে সরাসরি বড় ফ্যান বা ভালভ চালালে সুইচ দ্রুত পুড়ে যেত। তাই আমরা কন্ট্রোল রিলে ব্যবহার করি। রিলের কয়েলে ছোট সিগন্যাল দিলে ভেতরের চুম্বক সুইচটিকে NC থেকে NO-তে নিয়ে যায়, আর দুই পাশের তার একসাথে না লাগায় সেন্সর নিরাপদ থাকে। সাথে একটি সেলফ-হোল্ডিং তার জুড়ে দিলেই বাটন ছেড়ে দেওয়ার পরও লোড চালু থাকে।',
+          tip: 'রিলে-কে "নিরাপদ রিমোট সুইচ" হিসেবে সহজ ভাষায় বলুন।'
+        },
+        {
+          id: 'slide11',
+          group: 's3',
+          badge: 'SLIDE 11 / 22',
+          speaker: 'সেকশন ০৩ · রিলে ও ATS',
+          title: 'Multi-Relay Priority Interlock (Emergency Override Logic)',
+          text: 'কারখানায় জরুরি মুহূর্তে আগে এক-এক করে সব মেশিন আলাদা বাটন চেপে বন্ধ করতে হতো। প্রায়োরিটি ইন্টারলক প্রজেক্টে আমি শিখেছি—স্বাভাবিক অবস্থায় PB1 চাপলে R1 আর R2 একসাথে চলে। কিন্তু জরুরি বাটন PB3 চাপলেই মাস্টার রিলে R3 চালু হয়ে সাথে সাথে R1 ও R2-এর লাইন কেটে দেয় এবং রিসেট না করা পর্যন্ত সেগুলো আর চালু হতে দেয় না।',
+          tip: 'R3 চালু হয়ে কীভাবে উপরের R1 ও R2 বন্ধ করে তা ডায়াগ্রামে দেখিয়ে দিন।'
+        },
+        {
+          id: 'slide12',
+          group: 's3',
+          badge: 'SLIDE 12 / 22',
+          speaker: 'সেকশন ০৩ · রিলে ও ATS',
+          title: 'ATS — Automatic Transfer Switch (Utility Grid ↔ Generator)',
+          text: 'আগে কারেন্ট চলে গেলে একজনকে দৌড়ে নিচে গিয়ে ভারী চেঞ্জওভার হ্যান্ডেল টেনে জেনারেটর চালু করতে হতো—হাসপাতাল বা ফ্যাক্টরিতে এতে অনেক দেরি হতো। অটোমেটিক ATS প্যানেল ২৪ ঘণ্টা মেইন লাইন পাহারা দেয়। কারেন্ট যাওয়ার সাথে সাথেই জেনারেটর অটো স্টার্ট করে, কয়েক সেকেন্ড ইঞ্জিন স্থির হওয়ার পর নিরাপদে লোড দেয়—আর ইন্টারলক থাকায় দুই লাইন কখনো একসাথে জোড়া লাগে না।',
+          tip: 'আগে হাতের চেঞ্জওভার হ্যান্ডেল বনাম এখনকার অটো ATS—পার্থক্যটা স্পষ্ট করুন।'
+        },
+        {
+          id: 'slide13',
+          group: 's3',
+          badge: 'SLIDE 13 / 22',
+          speaker: 'সেকশন ০৩ · রিলে ও ATS',
+          title: 'One-Button Start/Stop Toggle & E-Stop Safety Alarm',
+          text: 'আগে প্রতিটি মেশিনের জন্য আলাদা Start আর Stop বাটন লাগত। এই প্রজেক্টে আমি ৩টি রিলে দিয়ে একটি মাত্র পুশ-বাটনে অন-অফ লজিক বানিয়েছি—ঠিক ল্যাপটপের পাওয়ার বাটনের মতো, প্রথম চাপে চালু আর দ্বিতীয় চাপে বন্ধ। আর বিপদের সময় বড় লাল মাশরুম E-Stop চাপলেই পুরো পাওয়ার কেটে গিয়ে লাল ফল্ট অ্যালার্ম জ্বলে ওঠে।',
+          tip: 'ল্যাপটপ পাওয়ার বাটন ও গাড়ির ইমার্জেন্সি ব্রেকের তুলনাটা বলুন।'
+        },
+
+        /* SECTION 4 (SLIDES 14–17) */
+        {
+          id: 'slide14',
+          group: 's4',
+          badge: 'SLIDE 14 / 22',
+          speaker: 'সেকশন ০৪ · টাইমার ও VFD',
+          title: '14-Pin On-Delay Timer (H3Y-4): Automated Wait & Switch',
+          text: 'আগে একটি মেশিনের পর আরেকটি চালাতে অপারেটরকে ঘড়ি দেখে দাঁড়িয়ে অপেক্ষা করতে হতো। ১৪-পিন H3Y-4 অন-ডিলে টাইমারে শুধু ডায়ালে সময় সেট করে দিতে হয়। পিন ১৩-১৪-তে পাওয়ার এলেই এটি সময় গুনতে শুরু করে, আর সময় শেষ হলেই ভেতরের সুইচ NC থেকে NO-তে ঘুরে পরের মেশিনটা নিজে থেকেই চালু করে দেয়।',
+          tip: 'ঘড়ি দেখে হাতে চালানোর বদলে অটোমেটিক সময়মতো অন হওয়ার সুবিধাটা বলুন।'
+        },
+        {
+          id: 'slide15',
+          group: 's4',
+          badge: 'SLIDE 15 / 22',
+          speaker: 'সেকশন ০৪ · টাইমার ও VFD',
+          title: 'Auto Traffic Sequence & Digital Counter with NPN Sensor',
+          text: 'কারখানায় আগে মানুষ পাশে দাঁড়িয়ে হাত দিয়ে বোতল বা প্যাকেট গুনত, দ্রুত চললে প্রায়ই ভুল হতো। এখানে আমরা দুটি জিনিস শিখেছি: এক—টাইমারগুলো একটার পর একটা জুড়ে স্বয়ংক্রিয় লাল-হলুদ-সবুজ ট্রাফিক লাইট চালানো; দুই—NPN সেন্সর আর ৮-পিন ডিজিটাল কাউন্টার দিয়ে স্পর্শ ছাড়াই প্রতিটি পণ্য গোনা এবং লক্ষ্য পূর্ণ হলেই অটো সিগন্যাল দেওয়া।',
+          tip: 'হাত দিয়ে গোনার বদলে সেন্সর দিয়ে নির্ভুল কাউন্টিং দেখিয়ে দিন।'
+        },
+        {
+          id: 'slide16',
+          group: 's4',
+          badge: 'SLIDE 16 / 22',
+          speaker: 'সেকশন ০৪ · টাইমার ও VFD',
+          title: 'Inside a VFD: How It Controls Motor Speed Smoothly',
+          text: 'আগে সাধারণ এসি মোটর একটাই নির্দিষ্ট স্পিডে ঘুরত—গতি কমাতে বা বাড়াতে মেশিন থামিয়ে বেল্ট আর পুলি বদলাতে হতো। VFD এই সমস্যা পুরোপুরি দূর করেছে। এর ভেতরে ৩ ধাপে দেয়ালের ফিক্সড পাওয়ারকে প্রথমে DC করে, তারপর স্মুথ করে স্মার্ট ইলেকট্রনিক সুইচ দিয়ে নিজের ইচ্ছামতো স্পিডের পাওয়ার বানানো হয়—যেন মোটরের জন্য একটা এক্সেলেটর প্যাডেল!',
+          tip: 'আগের বেল্ট-পুলি বদলানো বনাম এখনকার এক নবে স্পিড কন্ট্রোল—এই উদাহরণটা দিন।'
+        },
+        {
+          id: 'slide17',
+          group: 's4',
+          badge: 'SLIDE 17 / 22',
+          speaker: 'সেকশন ০৪ · টাইমার ও VFD',
+          title: 'VFD Soft Start, Gentle Stop & Huge Electricity Savings',
+          text: 'আগে ফ্যাক্টরির বড় ফ্যান আর পাম্প সবসময় ফুল স্পিডে চলত আর বাতাস বা পানি কমাতে ভালভ আটকে রাখা হতো—ঠিক ব্রেক চেপে গাড়ি চালানোর মতো প্রচুর বিদ্যুৎ অপচয় হতো, আর হঠাৎ স্টার্টে বেল্ট ছিঁড়ে যেত। VFD মোটরকে খুব নরমভাবে চালু ও বন্ধ করে এবং প্রয়োজন অনুযায়ী স্পিড একটু কমিয়ে দিলেই ফ্যাক্টরির বিদ্যুৎ বিল ৩০ থেকে প্রায় ৫০ শতাংশ পর্যন্ত কমে যায়!',
+          tip: 'ব্রেক চেপে গাড়ি চালানোর উদাহরণটা দিলে দর্শক একদম পরিষ্কার বুঝে যাবে।'
+        },
+
+        /* SECTION 5 (SLIDES 18–21) */
+        {
+          id: 'slide18',
+          group: 's5',
+          badge: 'SLIDE 18 / 22',
+          speaker: 'সেকশন ০৫ · PLC ও HMI',
+          title: 'What is a Siemens S7-1200 PLC & How It Thinks So Fast',
+          text: 'আগে একটা অটোমেটেড মেশিন চালাতে পুরো দেয়াল জুড়ে শত শত রিলে, টাইমার আর জটিল তারের জঙ্গল লাগত—একটা নিয়ম বদলাতে কয়েক দিন তার খুলতে হতো। এখন সেই পুরো কাজটা করে একটি ছোট Siemens S7-1200 PLC। এটি সেকেন্ডে শত শত বার সব সেন্সর পড়ে, ল্যাপটপে লেখা প্রোগ্রাম মিলিয়ে নেয় এবং মোটর-ভালভ চালায়—আর লজিক বদলাতে মাত্র ২ মিনিট লাগে!',
+          tip: 'দেয়াল ভরা তারের ক্যাবিনেট বনাম একটি ছোট PLC—এই পার্থক্যটা তুলে ধরুন।'
+        },
+        {
+          id: 'slide19',
+          group: 's5',
+          badge: 'SLIDE 19 / 22',
+          speaker: 'সেকশন ০৫ · PLC ও HMI',
+          title: 'PLC Project 1: Automated Conveyor Box Counter (S7-1200)',
+          text: 'এটি আমার তৈরি প্রথম PLC প্রজেক্ট—অটোমেটেড কনভেয়ার বক্স কাউন্টার। আগে আলাদা কাউন্টার, ফ্ল্যাশার রিলে আর অনেক তার লাগত। এখানে S7-1200 একাই বেল্ট চালায়, সেন্সরের সামনে দিয়ে প্রতিটি বক্স গুনে ১০টি পূর্ণ হলেই নিজে থেকে কনভেয়ার থামিয়ে দেয় এবং ওয়ার্কারকে ডাকতে হলুদ বাতি ব্লিঙ্ক করায়। রিসেট চাপলেই আবার নতুন ১০টি বক্সের ব্যাচ শুরু হয়।',
+          tip: 'ডায়াগ্রামে বক্স গুনে ১০-এ থেমে বাতি ব্লিঙ্ক করাটা দেখিয়ে দিন।'
+        },
+        {
+          id: 'slide20',
+          group: 's5',
+          badge: 'SLIDE 20 / 22',
+          speaker: 'সেকশন ০৫ · PLC ও HMI',
+          title: 'PLC Project 2: Smart Water Tank Control & Traffic Sequencer',
+          text: 'আগে ছাদের পানির ট্যাংক ভুলে উপচে পানি নষ্ট হতো, আর একটা মাত্র ফ্লোট সুইচ লাগালে পানির ঢেউয়ে পাম্প বারবার ঠকঠক করে অন-অফ হয়ে পুড়ে যেত। আমার PLC প্রোগ্রামে পানি ২০%-এ নামলেই পাম্প চালু হয় এবং ৮৫% পূর্ণ না হওয়া পর্যন্ত স্থিরভাবে চলে—কোনো উপচে পড়া বা বারবার অন-অফ নেই। পাশাপাশি একই PLC-তে সফটওয়্যার টাইমার দিয়ে ট্রাফিক লাইটও বানিয়েছি।',
+          tip: 'পানির ঢেউয়ে বারবার অন-অফ না হওয়ার সুবিধাটা সহজভাবে বলুন।'
+        },
+        {
+          id: 'slide21',
+          group: 's5',
+          badge: 'SLIDE 21 / 22',
+          speaker: 'সেকশন ০৫ · PLC ও HMI',
+          title: 'Touchscreen HMI Control & My 3-Month Attachment Journey',
+          text: 'আগে ফ্যাক্টরির মেশিনগুলো ঠিক আছে কি না দেখতে অপারেটরকে পুরো ফ্লোর ঘুরে ঘুরে প্রতিটি প্যানেল চেক করতে হতো। এখন একটি PROFINET ক্যাবলে S7-1200 PLC-কে KTP700 টাচস্ক্রিন HMI-এর সাথে যুক্ত করলে এক জায়গায় বসেই ট্যাংক লেভেল, VFD স্পিড, অ্যালার্ম সব দেখা ও নিয়ন্ত্রণ করা যায়। ৩ মাসে ওয়্যারিং থেকে PLC-HMI পর্যন্ত এই পুরো কাজগুলোই আমি হাতে-কলমে শিখেছি।',
+          tip: 'স্মার্টফোন ড্যাশবোর্ডের সাথে HMI-এর তুলনা দিয়ে শেষ স্লাইডে যান।'
+        },
+
+        /* SLIDE 22: UNIQUE FUTURE PROJECT & THANK YOU Q&A */
+        {
+          id: 'slide22',
+          group: 'project',
+          badge: 'SLIDE 22 / 22 · FINALE',
+          speaker: 'ফিউচার প্রজেক্ট ও সমাপনী',
+          title: 'Future Project: Smart Quality-Sorting & Packaging Line (PLC + VFD)',
+          text: 'আমার ৩ মাসের সব শিক্ষাকে এক করে একটি ইউনিক ফিউচার প্রজেক্ট তৈরি করেছি—Smart Quality-Sorting & Packaging Line। আগে কারখানায় শ্রমিকরা ঘণ্টার পর ঘণ্টা কনভেয়ার বেল্টের পাশে দাঁড়িয়ে চোখে দেখে নষ্ট বা ঢাকনা ছাড়া বোতল আলাদা করতেন, এতে ক্লান্ত হয়ে অনেক ত্রুটি চোখ এড়িয়ে যেত। আমার প্রজেক্টের অ্যানিমেশনে দেখুন: VFD খুব মসৃণভাবে বেল্ট চালায় যাতে বোতল পড়ে না যায়; অপটিক্যাল সেন্সর প্রতিটি পণ্য স্ক্যান করে—ভালো পণ্য সরাসরি প্যাকিং বক্সে যায়, আর কোনো খারাপ বা ত্রুটিপূর্ণ পণ্য পাওয়া মাত্রই S7-1200 PLC বেল্ট না থামিয়েই নিউম্যাটিক পুশার দিয়ে সেটি Reject Bin-এ সরিয়ে দেয়! ১০টি ভালো পণ্য পূর্ণ হলেই বেল্ট নরমভাবে থেমে রেডি বাতি ব্লিঙ্ক করে আর KTP700 HMI স্ক্রিনে মোট ভালো ও রিজেক্ট হিসাব দেখায়। ধৈর্য ধরে আমার প্রেজেন্টেশন শোনার জন্য সকল শিক্ষকবৃন্দ ও সহপাঠীদের আন্তরিক ধন্যবাদ। কোনো প্রশ্ন থাকলে করতে পারেন। আসসালামু আলাইকুম।',
+          tip: 'অ্যানিমেশনে ভালো পণ্য প্যাক হওয়া → খারাপ পণ্য পুশার দিয়ে Reject Bin-এ যাওয়া → ১০/১০ রেডি বাতি ব্লিঙ্ক হওয়া দেখিয়ে শেষ করুন।'
+        }
+      ];
+
+      var STORAGE_DONE = 'rifat_guide_done_v2';
+      var STORAGE_FONT = 'rifat_guide_font_v1';
+      var doneMap = {};
+      var currentFilter = 'all';
+      var fontSize = 17;
+
+      try {
+        doneMap = JSON.parse(localStorage.getItem(STORAGE_DONE) || '{}') || {};
+        var savedFont = parseInt(localStorage.getItem(STORAGE_FONT), 10);
+        if (savedFont >= 14 && savedFont <= 24) fontSize = savedFont;
+      } catch (e) {}
+
+      function applyFontSize() {
+        document.documentElement.style.setProperty('--script-size', fontSize + 'px');
+        try { localStorage.setItem(STORAGE_FONT, String(fontSize)); } catch (e) {}
+      }
+
+      function saveDone() {
+        try { localStorage.setItem(STORAGE_DONE, JSON.stringify(doneMap)); } catch (e) {}
+      }
+
+      function updateProgress() {
+        var total = SCRIPTS.length;
+        var doneCount = 0;
+        for (var i = 0; i < total; i++) {
+          if (doneMap[SCRIPTS[i].id]) doneCount++;
+        }
+        var pct = Math.round((doneCount / total) * 100);
+        document.getElementById('progress-fill').style.width = pct + '%';
+        document.getElementById('progress-text').textContent = doneCount + ' / ' + total + ' DONE';
+      }
+
+      function renderList() {
+        var list = document.getElementById('scripts-list');
+        var visible = SCRIPTS.filter(function (s) {
+          return currentFilter === 'all' || s.group === currentFilter;
+        });
+
+        list.innerHTML = visible
+          .map(function (s) {
+            var isDone = Boolean(doneMap[s.id]);
+            return (
+              '<article class="script-card' + (isDone ? ' done' : '') + '" data-card-id="' + s.id + '">' +
+                '<div class="card-top">' +
+                  '<div>' +
+                    '<div class="badge-row">' +
+                      '<span class="slide-tag">' + s.badge + '</span>' +
+                      '<span class="member-tag">' + s.speaker + '</span>' +
+                    '</div>' +
+                    '<h2 class="slide-en-title">' + s.title + '</h2>' +
+                  '</div>' +
+                  '<label class="done-check">' +
+                    '<input type="checkbox" data-done-id="' + s.id + '"' + (isDone ? ' checked' : '') + ' />' +
+                    '<span>শেষ</span>' +
+                  '</label>' +
+                '</div>' +
+                '<p class="script-body">' + s.text + '</p>' +
+                '<div class="tip-pill"><strong>টিপস:</strong> ' + s.tip + '</div>' +
+              '</article>'
+            );
+          })
+          .join('');
+        updateProgress();
+      }
+
+      document.getElementById('scripts-list').addEventListener('change', function (e) {
+        var id = e.target.getAttribute('data-done-id');
+        if (!id) return;
+        doneMap[id] = e.target.checked;
+        saveDone();
+        var card = e.target.closest('.script-card');
+        if (card) card.classList.toggle('done', e.target.checked);
+        updateProgress();
+      });
+
+      document.getElementById('filter-strip').addEventListener('click', function (e) {
+        var btn = e.target.closest('[data-filter]');
+        if (!btn) return;
+        currentFilter = btn.getAttribute('data-filter');
+        var allTabs = document.querySelectorAll('.filter-tab');
+        for (var i = 0; i < allTabs.length; i++) {
+          allTabs[i].classList.toggle('active', allTabs[i] === btn);
+        }
+        renderList();
+      });
+
+      document.getElementById('btn-font-up').addEventListener('click', function () {
+        if (fontSize < 24) { fontSize += 1; applyFontSize(); }
+      });
+
+      document.getElementById('btn-font-down').addEventListener('click', function () {
+        if (fontSize > 14) { fontSize -= 1; applyFontSize(); }
+      });
+
+      document.getElementById('btn-reset').addEventListener('click', function () {
+        doneMap = {};
+        saveDone();
+        renderList();
+      });
+
+      applyFontSize();
+      renderList();
+    })();
+  </script>
+</body>
+</html>
+
